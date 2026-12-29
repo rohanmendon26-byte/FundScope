@@ -1,4 +1,3 @@
-
 PRAGMA foreign_keys = ON;
 
 -- 1. Fund Dimension
