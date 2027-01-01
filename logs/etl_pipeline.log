@@ -1,0 +1,220 @@
+2027-01-01 21:43:21,067 | INFO | ============================================================
+2027-01-01 21:43:21,068 | INFO | FUNDSCOPE ETL PIPELINE STARTED
+2027-01-01 21:43:21,068 | INFO | ============================================================
+2027-01-01 21:43:21,069 | INFO | Processing: 01_fund_master.csv
+2027-01-01 21:43:21,145 | INFO | Saved processed dataset: D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\data\processed\01_fund_master.csv
+2027-01-01 21:43:21,146 | INFO | SUCCESS: 01_fund_master.csv | Rows: 40 -> 40 | Duplicates removed: 0
+2027-01-01 21:43:21,146 | INFO | Processing: 02_nav_history.csv
+2027-01-01 21:43:21,470 | INFO | Saved processed dataset: D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\data\processed\02_nav_history.csv
+2027-01-01 21:43:21,471 | INFO | SUCCESS: 02_nav_history.csv | Rows: 46000 -> 46000 | Duplicates removed: 0
+2027-01-01 21:43:21,471 | INFO | Processing: 03_aum_by_fund_house.csv
+2027-01-01 21:43:21,486 | INFO | Saved processed dataset: D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\data\processed\03_aum_by_fund_house.csv
+2027-01-01 21:43:21,489 | INFO | SUCCESS: 03_aum_by_fund_house.csv | Rows: 90 -> 90 | Duplicates removed: 0
+2027-01-01 21:43:21,489 | INFO | Processing: 04_monthly_sip_inflows.csv
+2027-01-01 21:43:21,504 | INFO | Saved processed dataset: D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\data\processed\04_monthly_sip_inflows.csv
+2027-01-01 21:43:21,504 | INFO | SUCCESS: 04_monthly_sip_inflows.csv | Rows: 48 -> 48 | Duplicates removed: 0
+2027-01-01 21:43:21,505 | INFO | Processing: 05_category_inflows.csv
+2027-01-01 21:43:21,518 | INFO | Saved processed dataset: D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\data\processed\05_category_inflows.csv
+2027-01-01 21:43:21,519 | INFO | SUCCESS: 05_category_inflows.csv | Rows: 144 -> 144 | Duplicates removed: 0
+2027-01-01 21:43:21,519 | INFO | Processing: 06_industry_folio_count.csv
+2027-01-01 21:43:21,550 | INFO | Saved processed dataset: D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\data\processed\06_industry_folio_count.csv
+2027-01-01 21:43:21,551 | INFO | SUCCESS: 06_industry_folio_count.csv | Rows: 21 -> 21 | Duplicates removed: 0
+2027-01-01 21:43:21,551 | INFO | Processing: 07_scheme_performance.csv
+2027-01-01 21:43:21,588 | INFO | Saved processed dataset: D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\data\processed\07_scheme_performance.csv
+2027-01-01 21:43:21,591 | INFO | SUCCESS: 07_scheme_performance.csv | Rows: 40 -> 40 | Duplicates removed: 0
+2027-01-01 21:43:21,592 | INFO | Processing: 08_investor_transactions.csv
+2027-01-01 21:43:22,061 | INFO | Saved processed dataset: D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\data\processed\08_investor_transactions.csv
+2027-01-01 21:43:22,061 | INFO | SUCCESS: 08_investor_transactions.csv | Rows: 32778 -> 32778 | Duplicates removed: 0
+2027-01-01 21:43:22,062 | INFO | Processing: 09_portfolio_holdings.csv
+2027-01-01 21:43:22,084 | INFO | Saved processed dataset: D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\data\processed\09_portfolio_holdings.csv
+2027-01-01 21:43:22,085 | INFO | SUCCESS: 09_portfolio_holdings.csv | Rows: 322 -> 322 | Duplicates removed: 0
+2027-01-01 21:43:22,085 | INFO | Processing: 10_benchmark_indices.csv
+2027-01-01 21:43:22,145 | INFO | Saved processed dataset: D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\data\processed\10_benchmark_indices.csv
+2027-01-01 21:43:22,146 | INFO | SUCCESS: 10_benchmark_indices.csv | Rows: 8050 -> 8050 | Duplicates removed: 0
+2027-01-01 21:43:22,152 | INFO | ------------------------------------------------------------
+2027-01-01 21:43:22,153 | INFO | ETL PIPELINE COMPLETED
+2027-01-01 21:43:22,155 | INFO | Successful datasets: 10
+2027-01-01 21:43:22,158 | INFO | Failed datasets: 0
+2027-01-01 21:43:22,159 | INFO | Validation report: D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\data\processed\etl_validation_report.csv
+2027-01-01 21:43:22,159 | INFO | Execution log: D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\logs\etl_pipeline.log
+2027-01-01 21:43:22,159 | INFO | ============================================================
+2027-01-01 21:55:13,934 | INFO | ============================================================
+2027-01-01 21:55:13,934 | INFO | FUNDSCOPE ETL PIPELINE STARTED
+2027-01-01 21:55:13,935 | INFO | ============================================================
+2027-01-01 21:55:13,935 | INFO | Processing: 01_fund_master.csv
+2027-01-01 21:55:13,951 | ERROR | FAILED: 01_fund_master.csv | transform_data() missing 1 required positional argument: 'filename'
+Traceback (most recent call last):
+  File "D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\scripts\etl_pipeline.py", line 376, in run_pipeline
+    cleaned_df, report = transform_data(
+                         ~~~~~~~~~~~~~~^
+        df,
+        ^^^
+        config
+        ^^^^^^
+    )
+    ^
+TypeError: transform_data() missing 1 required positional argument: 'filename'
+2027-01-01 21:55:13,952 | INFO | Processing: 02_nav_history.csv
+2027-01-01 21:55:14,010 | ERROR | FAILED: 02_nav_history.csv | transform_data() missing 1 required positional argument: 'filename'
+Traceback (most recent call last):
+  File "D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\scripts\etl_pipeline.py", line 376, in run_pipeline
+    cleaned_df, report = transform_data(
+                         ~~~~~~~~~~~~~~^
+        df,
+        ^^^
+        config
+        ^^^^^^
+    )
+    ^
+TypeError: transform_data() missing 1 required positional argument: 'filename'
+2027-01-01 21:55:14,013 | INFO | Processing: 03_aum_by_fund_house.csv
+2027-01-01 21:55:14,018 | ERROR | FAILED: 03_aum_by_fund_house.csv | transform_data() missing 1 required positional argument: 'filename'
+Traceback (most recent call last):
+  File "D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\scripts\etl_pipeline.py", line 376, in run_pipeline
+    cleaned_df, report = transform_data(
+                         ~~~~~~~~~~~~~~^
+        df,
+        ^^^
+        config
+        ^^^^^^
+    )
+    ^
+TypeError: transform_data() missing 1 required positional argument: 'filename'
+2027-01-01 21:55:14,020 | INFO | Processing: 04_monthly_sip_inflows.csv
+2027-01-01 21:55:14,031 | ERROR | FAILED: 04_monthly_sip_inflows.csv | transform_data() missing 1 required positional argument: 'filename'
+Traceback (most recent call last):
+  File "D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\scripts\etl_pipeline.py", line 376, in run_pipeline
+    cleaned_df, report = transform_data(
+                         ~~~~~~~~~~~~~~^
+        df,
+        ^^^
+        config
+        ^^^^^^
+    )
+    ^
+TypeError: transform_data() missing 1 required positional argument: 'filename'
+2027-01-01 21:55:14,033 | INFO | Processing: 05_category_inflows.csv
+2027-01-01 21:55:14,040 | ERROR | FAILED: 05_category_inflows.csv | transform_data() missing 1 required positional argument: 'filename'
+Traceback (most recent call last):
+  File "D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\scripts\etl_pipeline.py", line 376, in run_pipeline
+    cleaned_df, report = transform_data(
+                         ~~~~~~~~~~~~~~^
+        df,
+        ^^^
+        config
+        ^^^^^^
+    )
+    ^
+TypeError: transform_data() missing 1 required positional argument: 'filename'
+2027-01-01 21:55:14,041 | INFO | Processing: 06_industry_folio_count.csv
+2027-01-01 21:55:14,048 | ERROR | FAILED: 06_industry_folio_count.csv | transform_data() missing 1 required positional argument: 'filename'
+Traceback (most recent call last):
+  File "D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\scripts\etl_pipeline.py", line 376, in run_pipeline
+    cleaned_df, report = transform_data(
+                         ~~~~~~~~~~~~~~^
+        df,
+        ^^^
+        config
+        ^^^^^^
+    )
+    ^
+TypeError: transform_data() missing 1 required positional argument: 'filename'
+2027-01-01 21:55:14,049 | INFO | Processing: 07_scheme_performance.csv
+2027-01-01 21:55:14,056 | ERROR | FAILED: 07_scheme_performance.csv | transform_data() missing 1 required positional argument: 'filename'
+Traceback (most recent call last):
+  File "D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\scripts\etl_pipeline.py", line 376, in run_pipeline
+    cleaned_df, report = transform_data(
+                         ~~~~~~~~~~~~~~^
+        df,
+        ^^^
+        config
+        ^^^^^^
+    )
+    ^
+TypeError: transform_data() missing 1 required positional argument: 'filename'
+2027-01-01 21:55:14,057 | INFO | Processing: 08_investor_transactions.csv
+2027-01-01 21:55:14,161 | ERROR | FAILED: 08_investor_transactions.csv | transform_data() missing 1 required positional argument: 'filename'
+Traceback (most recent call last):
+  File "D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\scripts\etl_pipeline.py", line 376, in run_pipeline
+    cleaned_df, report = transform_data(
+                         ~~~~~~~~~~~~~~^
+        df,
+        ^^^
+        config
+        ^^^^^^
+    )
+    ^
+TypeError: transform_data() missing 1 required positional argument: 'filename'
+2027-01-01 21:55:14,163 | INFO | Processing: 09_portfolio_holdings.csv
+2027-01-01 21:55:14,170 | ERROR | FAILED: 09_portfolio_holdings.csv | transform_data() missing 1 required positional argument: 'filename'
+Traceback (most recent call last):
+  File "D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\scripts\etl_pipeline.py", line 376, in run_pipeline
+    cleaned_df, report = transform_data(
+                         ~~~~~~~~~~~~~~^
+        df,
+        ^^^
+        config
+        ^^^^^^
+    )
+    ^
+TypeError: transform_data() missing 1 required positional argument: 'filename'
+2027-01-01 21:55:14,171 | INFO | Processing: 10_benchmark_indices.csv
+2027-01-01 21:55:14,187 | ERROR | FAILED: 10_benchmark_indices.csv | transform_data() missing 1 required positional argument: 'filename'
+Traceback (most recent call last):
+  File "D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\scripts\etl_pipeline.py", line 376, in run_pipeline
+    cleaned_df, report = transform_data(
+                         ~~~~~~~~~~~~~~^
+        df,
+        ^^^
+        config
+        ^^^^^^
+    )
+    ^
+TypeError: transform_data() missing 1 required positional argument: 'filename'
+2027-01-01 21:55:14,200 | INFO | ------------------------------------------------------------
+2027-01-01 21:55:14,202 | INFO | ETL PIPELINE COMPLETED
+2027-01-01 21:55:14,203 | INFO | Successful datasets: 0
+2027-01-01 21:55:14,204 | INFO | Failed datasets: 10
+2027-01-01 21:55:14,205 | INFO | Validation report: D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\data\processed\etl_validation_report.csv
+2027-01-01 21:55:14,205 | INFO | Execution log: D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\logs\etl_pipeline.log
+2027-01-01 21:55:14,206 | INFO | ============================================================
+2027-01-01 21:59:18,055 | INFO | ============================================================
+2027-01-01 21:59:18,055 | INFO | FUNDSCOPE ETL PIPELINE STARTED
+2027-01-01 21:59:18,055 | INFO | ============================================================
+2027-01-01 21:59:18,056 | INFO | Processing: 01_fund_master.csv
+2027-01-01 21:59:18,151 | INFO | Saved processed dataset: D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\data\processed\01_fund_master.csv
+2027-01-01 21:59:18,154 | INFO | SUCCESS: 01_fund_master.csv | Rows: 40 -> 40 | Duplicates removed: 0
+2027-01-01 21:59:18,157 | INFO | Processing: 02_nav_history.csv
+2027-01-01 21:59:18,509 | INFO | Saved processed dataset: D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\data\processed\02_nav_history.csv
+2027-01-01 21:59:18,509 | INFO | SUCCESS: 02_nav_history.csv | Rows: 46000 -> 46000 | Duplicates removed: 0
+2027-01-01 21:59:18,510 | INFO | Processing: 03_aum_by_fund_house.csv
+2027-01-01 21:59:18,552 | INFO | Saved processed dataset: D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\data\processed\03_aum_by_fund_house.csv
+2027-01-01 21:59:18,553 | INFO | SUCCESS: 03_aum_by_fund_house.csv | Rows: 90 -> 90 | Duplicates removed: 0
+2027-01-01 21:59:18,553 | INFO | Processing: 04_monthly_sip_inflows.csv
+2027-01-01 21:59:18,595 | INFO | Saved processed dataset: D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\data\processed\04_monthly_sip_inflows.csv
+2027-01-01 21:59:18,598 | INFO | SUCCESS: 04_monthly_sip_inflows.csv | Rows: 48 -> 48 | Duplicates removed: 0
+2027-01-01 21:59:18,598 | INFO | Processing: 05_category_inflows.csv
+2027-01-01 21:59:18,644 | INFO | Saved processed dataset: D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\data\processed\05_category_inflows.csv
+2027-01-01 21:59:18,645 | INFO | SUCCESS: 05_category_inflows.csv | Rows: 144 -> 144 | Duplicates removed: 0
+2027-01-01 21:59:18,646 | INFO | Processing: 06_industry_folio_count.csv
+2027-01-01 21:59:18,696 | INFO | Saved processed dataset: D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\data\processed\06_industry_folio_count.csv
+2027-01-01 21:59:18,698 | INFO | SUCCESS: 06_industry_folio_count.csv | Rows: 21 -> 21 | Duplicates removed: 0
+2027-01-01 21:59:18,698 | INFO | Processing: 07_scheme_performance.csv
+2027-01-01 21:59:18,776 | INFO | Saved processed dataset: D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\data\processed\07_scheme_performance.csv
+2027-01-01 21:59:18,778 | INFO | SUCCESS: 07_scheme_performance.csv | Rows: 40 -> 40 | Duplicates removed: 0
+2027-01-01 21:59:18,779 | INFO | Processing: 08_investor_transactions.csv
+2027-01-01 21:59:19,181 | INFO | Saved processed dataset: D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\data\processed\08_investor_transactions.csv
+2027-01-01 21:59:19,181 | INFO | SUCCESS: 08_investor_transactions.csv | Rows: 32778 -> 32778 | Duplicates removed: 0
+2027-01-01 21:59:19,182 | INFO | Processing: 09_portfolio_holdings.csv
+2027-01-01 21:59:19,228 | INFO | Saved processed dataset: D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\data\processed\09_portfolio_holdings.csv
+2027-01-01 21:59:19,229 | INFO | SUCCESS: 09_portfolio_holdings.csv | Rows: 322 -> 322 | Duplicates removed: 0
+2027-01-01 21:59:19,229 | INFO | Processing: 10_benchmark_indices.csv
+2027-01-01 21:59:19,411 | INFO | Saved processed dataset: D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\data\processed\10_benchmark_indices.csv
+2027-01-01 21:59:19,412 | INFO | SUCCESS: 10_benchmark_indices.csv | Rows: 8050 -> 8050 | Duplicates removed: 0
+2027-01-01 21:59:19,414 | INFO | ------------------------------------------------------------
+2027-01-01 21:59:19,415 | INFO | ETL PIPELINE COMPLETED
+2027-01-01 21:59:19,415 | INFO | Successful datasets: 10
+2027-01-01 21:59:19,415 | INFO | Failed datasets: 0
+2027-01-01 21:59:19,416 | INFO | Validation report: D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\data\processed\etl_validation_report.csv
+2027-01-01 21:59:19,416 | INFO | Execution log: D:\Data Analyst (BlueStock)\CapStone Project\bluestock_mf_capstone\logs\etl_pipeline.log
+2027-01-01 21:59:19,416 | INFO | ============================================================
