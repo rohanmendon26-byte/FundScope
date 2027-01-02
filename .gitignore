@@ -17,3 +17,11 @@ env/
 .env.*
 
 # Logs
+
+# Logs
+logs/
+*.log
+
+# Python cache
+__pycache__/
+*.py[cod]
