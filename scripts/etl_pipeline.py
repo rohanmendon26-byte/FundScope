@@ -3,15 +3,15 @@
 FundScope - Mutual Fund Analytics Platform
 ETL Pipeline
 
-Workflow:
+Responsibilities:
 1. Extract 10 raw CSV datasets.
 2. Validate required columns.
-3. Clean duplicate records.
+3. Remove exact duplicate records.
 4. Convert date and numeric columns.
-5. Load cleaned datasets into data/processed.
-6. Generate validation report and execution log.
+5. Save cleaned datasets in data/processed/.
+6. Generate a validation report and execution log.
 
-Run:
+Execution:
     python scripts/etl_pipeline.py
 """
 
@@ -166,6 +166,7 @@ DATASETS = {
 # --------------------------------------------------
 
 def setup_logging():
+    """Configure console and file-based execution logging."""
 
     LOG_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -185,13 +186,12 @@ def setup_logging():
 # --------------------------------------------------
 
 def extract_data(filename, config):
+    """Read a raw CSV file and validate its required columns."""
 
     file_path = RAW_DIR / filename
 
     if not file_path.exists():
-        raise FileNotFoundError(
-            f"Input file not found: {file_path}"
-        )
+        raise FileNotFoundError(f"Input file not found: {file_path}")
 
     dtype = {}
 
@@ -214,8 +214,7 @@ def extract_data(filename, config):
     )
 
     missing_columns = [
-        column
-        for column in config["required"]
+        column for column in config["required"]
         if column not in df.columns
     ]
 
@@ -237,26 +236,32 @@ def extract_data(filename, config):
 # 5. TRANSFORM AND CLEAN
 # --------------------------------------------------
 
-def transform_data(df, config,filename):
+def transform_data(df, config, filename):
+    """Remove duplicates and convert date and numeric columns."""
 
     input_rows = len(df)
 
-    # Remove exact duplicate rows only.
+    # Remove exact duplicate rows.
     duplicate_count = int(df.duplicated().sum())
-
     df = df.drop_duplicates().copy()
 
     # Convert date columns.
     invalid_dates = 0
 
     for column in config["dates"]:
-
         original_non_null = df[column].notna()
 
-        if column == "date" and filename == "02_nav_history.csv":
-            converted = pd.to_datetime(df[column],format="%d-%m-%Y",errors="coerce")
+        if filename == "02_nav_history.csv" and column == "date":
+            converted = pd.to_datetime(
+                df[column],
+                format="%d-%m-%Y",
+                errors="coerce"
+            )
         else:
-            converted = pd.to_datetime(df[column],errors="coerce")
+            converted = pd.to_datetime(
+                df[column],
+                errors="coerce"
+            )
 
         invalid_dates += int(
             (original_non_null & converted.isna()).sum()
@@ -268,7 +273,6 @@ def transform_data(df, config,filename):
     invalid_numeric = 0
 
     for column in config["numeric"]:
-
         original_non_null = df[column].notna()
 
         converted = pd.to_numeric(
@@ -282,7 +286,7 @@ def transform_data(df, config,filename):
 
         df[column] = converted
 
-    # Sort by available date columns.
+    # Sort using available date columns.
     sort_columns = [
         col for col in config["dates"]
         if col in df.columns
@@ -315,6 +319,9 @@ def transform_data(df, config,filename):
 # --------------------------------------------------
 
 def load_data(df, filename):
+    """Save the cleaned dataset as a CSV file."""
+
+    PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
     output_file = PROCESSED_DIR / filename
 
@@ -324,10 +331,7 @@ def load_data(df, filename):
         date_format="%Y-%m-%d"
     )
 
-    logging.info(
-        "Saved processed dataset: %s",
-        output_file
-    )
+    logging.info("Saved processed dataset: %s", output_file)
 
 
 # --------------------------------------------------
@@ -335,6 +339,7 @@ def load_data(df, filename):
 # --------------------------------------------------
 
 def run_pipeline():
+    """Execute extraction, transformation and loading for all datasets."""
 
     setup_logging()
 
@@ -346,29 +351,24 @@ def run_pipeline():
         logging.error("Raw data directory does not exist.")
         return 1
 
-    PROCESSED_DIR.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+    PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
     reports = []
-
     successful = 0
     failed = 0
 
     for filename, config in DATASETS.items():
-
         logging.info("Processing: %s", filename)
 
         try:
-
             # Extract
             df = extract_data(filename, config)
 
             # Transform
             cleaned_df, report = transform_data(
                 df,
-                config,filename
+                config,
+                filename
             )
 
             # Load
@@ -378,7 +378,6 @@ def run_pipeline():
             report["message"] = ""
 
             reports.append(report)
-
             successful += 1
 
             logging.info(
@@ -391,7 +390,6 @@ def run_pipeline():
             )
 
         except Exception as error:
-
             failed += 1
 
             logging.exception(
@@ -420,7 +418,7 @@ def run_pipeline():
         index=False
     )
 
-    # Final summary.
+    # Final execution summary.
     logging.info("-" * 60)
     logging.info("ETL PIPELINE COMPLETED")
     logging.info("Successful datasets: %s", successful)
@@ -433,7 +431,7 @@ def run_pipeline():
 
 
 # --------------------------------------------------
-# 8. EXECUTION
+# 8. SCRIPT EXECUTION
 # --------------------------------------------------
 
 if __name__ == "__main__":

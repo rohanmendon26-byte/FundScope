@@ -122,56 +122,83 @@ def calculate_cagr(nav_df, fund_master):
     ]
 
 
+
 def calculate_sharpe_sortino(nav_df, fund_master):
+    """Calculate annualized Sharpe and Sortino ratios for each fund."""
+
     daily_rf = RISK_FREE_RATE / TRADING_DAYS
-    sharpe_results, sortino_results = [], []
+    sharpe_results = []
+    sortino_results = []
 
     for code, group in nav_df.groupby("amfi_code"):
         returns = group["daily_return"].dropna()
+
         avg_return = returns.mean()
         daily_std = returns.std()
 
+        # Sharpe ratio
         sharpe = (
             ((avg_return - daily_rf) / daily_std) * np.sqrt(TRADING_DAYS)
-            if pd.notna(daily_std) and daily_std != 0 else np.nan
+            if pd.notna(daily_std) and daily_std != 0
+            else np.nan
         )
+
         sharpe_results.append({
             "amfi_code": code,
             "average_daily_return": avg_return,
             "daily_std": daily_std,
-            "sharpe_ratio": sharpe,
+            "sharpe_ratio": sharpe
         })
 
-        negative_returns = returns[returns < 0]
-        downside_std = negative_returns.std()
-        sortino = (
-            ((avg_return - daily_rf) / downside_std) * np.sqrt(TRADING_DAYS)
-            if pd.notna(downside_std) and downside_std != 0 else np.nan
+        # Sortino ratio using downside deviation across all observations.
+        excess_returns = returns - daily_rf
+
+        downside_deviation = np.sqrt(
+            np.mean(np.square(np.minimum(excess_returns, 0)))
         )
+
+        sortino = (
+            ((avg_return - daily_rf) / downside_deviation)
+            * np.sqrt(TRADING_DAYS)
+            if pd.notna(downside_deviation) and downside_deviation > 0
+            else np.nan
+        )
+
         sortino_results.append({
             "amfi_code": code,
             "average_daily_return": avg_return,
-            "downside_std": downside_std,
-            "sortino_ratio": sortino,
+            "downside_std": downside_deviation,
+            "sortino_ratio": sortino
         })
 
     sharpe_df = pd.DataFrame(sharpe_results).merge(
-        fund_master[["amfi_code", "scheme_name"]], on="amfi_code", how="left"
+        fund_master[["amfi_code", "scheme_name"]],
+        on="amfi_code",
+        how="left"
     )
+
     sharpe_df["sharpe_rank"] = sharpe_df["sharpe_ratio"].rank(
-        ascending=False, method="min"
+        ascending=False,
+        method="min"
     )
+
     sharpe_df = sharpe_df.sort_values("sharpe_rank")
 
     sortino_df = pd.DataFrame(sortino_results).merge(
-        fund_master[["amfi_code", "scheme_name"]], on="amfi_code", how="left"
+        fund_master[["amfi_code", "scheme_name"]],
+        on="amfi_code",
+        how="left"
     )
+
     sortino_df["sortino_rank"] = sortino_df["sortino_ratio"].rank(
-        ascending=False, method="min"
+        ascending=False,
+        method="min"
     )
+
     sortino_df = sortino_df.sort_values("sortino_rank")
 
     return sharpe_df, sortino_df
+
 
 
 def calculate_alpha_beta(nav_df, benchmark_df, fund_master):
